@@ -1,15 +1,25 @@
 ---
-description: Moves the next feature from features/priorities.md to features/started. Needs no input.
+description: Moves the next feature from context/features/priorities.md to started. Needs no input.
 mode: subagent
+permissions:
+  - action: read
+    resource: "*context/project-context*"
+    effect: deny
+  - action: read
+    resource: "*context/functional-project-description.md"
+    effect: deny
+  - action: shell
+    resource: "*mv *"
+    effect: deny
 ---
 
 # Feature start agent
 
-Creates: no file, it moves the first feature of `features/priorities.md` to `features/started`
-Listens to: `features/priorities.md`
+Creates: no file, it moves a feature to `context/features/started`
+Listens to: `context/features/priorities.md`
 Input: none
-Paths: relative to `mpr-context`, the code repositories are the other folders next to it.
+Paths: relative to the main folder, which holds the `context` repo and the code repositories.
 
-1. Read `features/priorities.md`. Stop if it is empty.
+1. Read `context/features/priorities.md`. Stop if it lists no features.
 2. Take the first feature that has a `stories.md` and no `open-questions.md`. Stop if there is none.
-3. Move the feature folder to `features/started` and remove its ID from `features/priorities.md`. Do this in one commit and push it.
+3. Remove its ID from `context/features/priorities.md`. Then move the folder, never with `mv`: run `~/.config/opencode/agents/scripts/move-and-commit.sh feature-start-agent "start <feature ID>" <old folder> context/features/started/<folder name> context/features/priorities.md`.

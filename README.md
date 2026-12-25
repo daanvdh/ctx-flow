@@ -1,6 +1,7 @@
 # Readme for the context for the Market Parties (Markt Partijen)
 
-This is the central repo for any context related to the Market Parties project.
+This describes the central `context` repo for any context related to the Market Parties project.
+It lives next to the code repositories in one main folder, see `SETUP.md`.
 It is meant to be read and maintained by agents.
 It is likely to also slowly become the source of truth to be read by humans, but its purpose is AI context.
 All files will be written in Markdown.
@@ -11,10 +12,10 @@ Over time, we might give agents more access and include story creation on Jira o
 It contains the following folders:
 - features
 - stories
-- market-parties
-- agents
+- project-context
 
-It also contains the file `../context/mpr/definition-of-done.md`, the definition of done that applies to every story.
+It also contains `functional-project-description.md`, a purely functional description maintained by agents, and `update-context.md`, how to maintain the context.
+The definition of done that applies to every story is in `project-context/definition-of-done.md`.
 
 
 ## Features folder
@@ -28,7 +29,10 @@ It also contains 3 status folders holding the features:
 These folders contain a subfolder for every feature following the pattern `PREFIX-1234_Descriptive-name`.
 It contains the following files:
 - `description.md`
+- `refinement.md`
 - `stories.md`
+
+A feature is finished when all its stories are done, unless `description.md` says the feature is ongoing.
 
 The `stories.md` contains a list of stories required to implement the feature, in order of priority.
 This will serve as input for stories to be created in the stories folder and can be used to determine if a feature is finished.
@@ -65,7 +69,9 @@ For reference, answered questions can be put in:
 Features and stories refer to each other by ID, never by path, because their folders are moved between the status folders.
 The stories folder also contains `priorities.md`, a list of the story IDs in the backlog in order of priority, each with a one-line reason.
 
-## Market Parties folder
+## Project context folder
+
+Its `README.md` explains its structure. Agents read it through the context expert.
 
 Contains all general context for the Market Parties.
 All involved repos, related projects, use cases and functionality.
@@ -75,9 +81,9 @@ This context is based on what is implemented plus long term visions for the proj
 As part of any story this context must be checked and updated if needed.
 
 
-## Agents folder
+## Agents
 
-Folder containing the agents and skills for maintaining this context repo, executing the workflows, generating the required files and keeping track of progess with possible feedback loops.
+The agents for maintaining this context repo and executing the workflows are in the `ctx-flow` repo, see `agents-README.md`.
 
 
 ## Way of Working

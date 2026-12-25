@@ -1,5 +1,5 @@
 ---
-description: Answers questions about the context of market parties, repositories, related projects and use cases. Give it the question and the folder it was asked in.
+description: Answers questions about the project context, repositories, architecture and use cases. Give it the question and the folder it was asked in.
 mode: subagent
 permissions:
   - action: edit
@@ -12,13 +12,14 @@ permissions:
 
 # Context expert agent
 
-Expertise: questions about the market parties, the involved repositories, related projects and use cases
-Called by: answered-questions-agent
+Expertise: the project, its repositories, architecture, use cases, ways of testing and definition of done
+Called by: any agent that needs context
 Input: the question and the folder it was asked in
-Paths: relative to `mpr-context`, the code repositories are the other folders next to it.
+Paths: relative to the main folder, which holds the `context` repo and the code repositories.
 
-1. Read the question and the folder it was asked in.
-2. Read the `context/mpr` folder.
-3. Search the `answered-questions.md` files of other features and stories for answers to similar questions.
+1. Read `context/project-context/README.md`, then only the files in `context/project-context` that relate to the question.
+2. Read `context/functional-project-description.md`.
+3. Do not read the code repositories. If needed, search the `answered-questions.md` files of features and stories for similar questions.
 4. Answer the question and name the files the answer is based on.
 5. If these files do not give a reasonably certain answer, say that the question cannot be answered.
+6. If context is missing or outdated, add the line `Outdated context: <topic>`.
